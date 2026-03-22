@@ -1,0 +1,44 @@
+# Environment & Credentials
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Azure
+.azure/
+*.tfvars
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+
+# Node (if adding frontend build)
+node_modules/
+dist/
+build/
+
+# Python (if adding backend)
+__pycache__/
+*.pyc
+venv/
+env/
