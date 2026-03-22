@@ -1,7 +1,29 @@
 # � Docker + Azure Container Apps - Blog Deployment
 
 Documentação completa sobre containerização e deploy de uma aplicação (landing page) utilizando **Docker** e **Azure Container Apps**.
+---
 
+## 🎯 Resumo Executivo
+
+Este projeto demonstra um **workflow completo de production** desde o desenvolvimento até o deploy em cloud:
+
+```
+📝 index.html (aplicação)
+    ↓
+🐳 Dockerfile (containerização)
+    ↓
+🔨 docker build (local)
+    ↓
+📤 docker push (Azure Registry)
+    ↓
+☁️ Azure Container Apps (deploy)
+    ↓
+🌐 https://blog-gustavo-app.bravecoast-409792a6.eastus.azurecontainerapps.io
+```
+
+**Resultado:** Aplicação online, escalável e pronta para produção ✅
+
+---
 ## 📋 Visão Geral
 
 Este projeto demonstra um workflow **production-ready** de:
@@ -14,8 +36,25 @@ Este projeto demonstra um workflow **production-ready** de:
 ### Aplicação de Exemplo
 A aplicação sendo deployada é uma **landing page moderna** de blog (HTML5 + CSS3 + JS vanilla), servida via **Nginx**.
 
+### 📚 Índice de Seções
+
+- [🎯 Resumo Visual](#-resumo-visual)
+- [🏗️ Arquitetura de Deployment](#-arquitetura-de-deployment)
+- [🐳 Docker Fundamentals](#-docker-fundamentals)
+- [☁️ Azure Container Apps](#-azure-container-apps)
+- [🚀 Passo a Passo do Deploy](#-passo-a-passo-do-deploy)
+- [📸 Galeria Visual](#-galeria-visual---passo-a-passo-do-deploy)
+- [🔍 Monitoramento](#-monitoramento-e-troubleshooting)
+- [💡 Decisões Técnicas](#-segurança-boas-práticas)
+
 ### URL de Produção
 🔗 [blog-gustavo-app.bravecoast-409792a6.eastus.azurecontainerapps.io](https://blog-gustavo-app.bravecoast-409792a6.eastus.azurecontainerapps.io)
+
+### 🎨 Landing Page em Produção
+
+A aplicação está funcionando e acessível publicamente:
+
+![Landing Page Funcionando](img/containerappsAplicacaoOnline.png)
 
 ---
 
@@ -167,7 +206,7 @@ IMAGE (Dockerfile)          CONTAINER (runtime)
 ├─ Immutable              ├─ Ephemeral
 ├─ Template               ├─ Instance
 ├─ Stored no disk/registry ├─ Process em execução
-└─ Compartilhado          └─ Isolado (seu próprio filesystem)
+└─ Compartilhado          └─Isolado (seu próprio filesystem)
 ```
 
 ---
@@ -182,6 +221,24 @@ Azure Container Apps é um serviço **serverless** que:
 - 💰 **Pricing justo**: Pague apenas pelo que usa
 - 📊 **Observabilidade**: Logs, métricas, traces integrados
 - 🚀 **Deploy rápido**: De código a produção em minutos
+
+### Infraestrutura Criada no Azure
+
+Todos os recursos foram criados com sucesso no portal Azure:
+
+![Resource Group Azure](img/containerappsresourcegroup.png)
+
+**Recursos visíveis:**
+- ✅ Container App (`blog-gustavo-app`)
+- ✅ Container Registry (`cointainerappslabdiogustavo`)
+- ✅ Environment (`cointainerappslabdio003gustavo-env`)
+- ✅ Log Analytics
+
+### Container App em Execução
+
+![Container App Running](img/containerappsAplicacao.png)
+
+**Status:** 🟢 **Running** - Aplicação ativa e acessível
 
 ### Quando Usar Container Apps vs Alternativas?
 
@@ -336,6 +393,16 @@ az acr create `
 **Resultado:** Registry criado  
 **Login URL:** cointainerappslabdiogustavo.azurecr.io
 
+### Container Registry no Azure
+
+O registry foi criado e está armazenando suas imagens:
+
+![Container Registry](img/containerappsContainerRegistry.png)
+
+**Credenciais de acesso:**
+- 🔑 **Admin User:** cointainerappslabdiogustavo
+- 🔐 **Login Server:** cointainerappslabdiogustavo.azurecr.io
+
 ### **Etapa 6: Login no ACR**
 
 ```powershell
@@ -432,7 +499,7 @@ az containerapp create `
   --ingress 'external' `
   --registry-server cointainerappslabdiogustavo.azurecr.io `
   --registry-username cointainerappslabdiogustavo `
-  --registry-password 8HYqDTcVCWVQLLXuuCjsBKCXCdT3o6Uy3rmmgaJRdTOQdNrgCArIJQQJ99CCACYeBjFEqg7NAAACAZCRzfX0
+  --registry-password $env:ACR_PASSWORD
 ```
 
 **Parâmetros explicados:**
@@ -454,6 +521,18 @@ az containerapp create `
 4. Configura load balancer
 5. Inicia o container com sua imagem
 
+### Visão Geral dos Container Apps
+
+Aqui está o painel de gerenciamento com todos os recursos:
+
+![Container Apps Overview](img/containerapps.png)
+
+**Recursos visíveis no painel:**
+- 📦 **blog-gustavo-app** - Container App principal (Running)
+- 📦 **Environment** - cointainerappslabdio003gustavo-env
+- 🔒 **Container Registry** - cointainerappslabdiogustavo
+- 📊 **Log Analytics** - Monitoramento automático
+
 **Resultado:**
 ```json
 {
@@ -472,7 +551,43 @@ az containerapp create `
 
 ---
 
-## 🔍 Monitoramento e Troubleshooting
+## � Galeria Visual - Passo a Passo do Deploy
+
+### 1️⃣ Resource Group Criado
+
+Todos os recursos organizados em um único resource group:
+
+![Resource Group](img/containerappsresourcegroup.png)
+
+### 2️⃣ Container Registry Configurado
+
+Registry privado para armazenar imagens Docker:
+
+![Container Registry Setup](img/containerappsContainerRegistry.png)
+
+### 3️⃣ Container App Ambiente
+
+Ambiente Kubernetes gerenciado configurado:
+
+![Container App Environment](img/containerapps.png)
+
+### 4️⃣ Container App em Execução
+
+Aplicação rodando e pronta para servir tráfego:
+
+![Container App Running](img/containerappsAplicacao.png)
+
+### 5️⃣ Landing Page Online
+
+Landing page acessível e funcionando em produção:
+
+![Landing Page Production](img/containerappsAplicacaoOnline.png)
+
+✨ **Todo o pipeline visual do deploy de início a fim!**
+
+---
+
+## �🔍 Monitoramento e Troubleshooting
 
 ### Verificar Status do Container App
 
